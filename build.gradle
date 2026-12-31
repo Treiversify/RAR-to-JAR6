@@ -1,0 +1,24 @@
+plugins { id 'net.minecraftforge.gradle' version '[6.0,6.2)' }
+version = '1.1.0'
+group = 'com.example.skydive'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            mods { skydive { source sourceSets.main } }
+        }
+        client {}
+        server {}
+    }
+}
+repositories { maven { url 'https://maven.theillusivec4.top/' } }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    compileOnly fg.deobf('top.theillusivec4.curios:curios-forge:5.14.1+1.20.1:api')
+    runtimeOnly fg.deobf('top.theillusivec4.curios:curios-forge:5.14.1+1.20.1')
+}
+jar.finalizedBy 'reobfJar'
